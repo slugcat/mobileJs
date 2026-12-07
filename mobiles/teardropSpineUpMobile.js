@@ -49,11 +49,7 @@ const threadMat = {
   const BASE_TILT = 16; // tilt deg of top shape
   const TILT = 15; // BASE_TILT plus tilt deg per level
 
-  // dark green, each step lighter: parent < big child < small child (< its own children ...)
-  function green(step){
-    const base = [12,38,24], f = step*0.1;
-    return '#' + base.map(v=>Math.round(v+(255-v)*f).toString(16).padStart(2,'0')).join('');
-  }
+  const { green } = MobileEngine;
   const FAT = 0.7, TIP = 0.55;   // child size as a fraction of its parent
   // level 0 = L0 (hangs level); each level down is tilted TILT deg more than its parent.
   // orientation 90 = fat end left; a negative slope raises the fat (left) end.

@@ -49,8 +49,8 @@ const same = (a, b) => typeof a === 'number' && typeof b === 'number'
 
 function snapshot(file) {
   const src = fs.readFileSync(file, 'utf8');
-  const w = {};
-  const r = new Function('window', src + '\nreturn { M: window.MOBILE, shapeMat, rodMat, threadMat };')(w);
+  const w = { MobileEngine: engine };
+  const r = new Function('window', 'MobileEngine', src + '\nreturn { M: window.MOBILE, shapeMat, rodMat, threadMat };')(w, engine);
   const logs = [], orig = {};
   for (const k of ['log', 'info', 'warn', 'error', 'table', 'group', 'groupCollapsed', 'groupEnd']) {
     orig[k] = console[k];

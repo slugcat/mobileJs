@@ -18,6 +18,7 @@ Sizes are rough token counts for reading the whole part.
 |---|---|---|
 | schema.js | 2.8k | doc comment: spec schema, material params (outside the IIFE) |
 | constants-presets.js | 1.4k | constants, `MATERIAL_PRESETS` |
+| color.js | 0.2k | `colorProgression`, `green` |
 | geometry.js | 1.4k | `shapeDef` (all shape outlines), area, `weightFromShape` |
 | node-mass.js | 1.2k | node helpers (`attachOf`, `assignIds`, string lengths), `shapeMass`, `rodMass`, `resolveWeights` |
 | color-physics.js | 1.1k | colors; sway/lean constants, `computeBalance`, `initPhysics`, `stepPhysics` |

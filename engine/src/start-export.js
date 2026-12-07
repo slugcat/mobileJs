@@ -170,6 +170,6 @@ function start(spec, shapeMat, rodMat, threadMat){
   requestAnimationFrame(frame);
 }
 
-const api = { start, verifyMobile, weightFromShape, areaOfShape, MATERIAL_PRESETS };
+const api = { start, verifyMobile, weightFromShape, areaOfShape, MATERIAL_PRESETS, colorProgression, green };
 if(typeof window !== 'undefined') window.MobileEngine = api;
 if(typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -11,7 +11,7 @@ rd = lambda *p: open(os.path.join(here, *p)).read()
 
 # Engine parts in concatenation order. First = doc header; last must export the api (start-export.js).
 # Order of the others is irrelevant at load time (they only define functions/constants), so group by topic.
-PARTS = ['schema.js', 'constants-presets.js', 'geometry.js', 'node-mass.js', 'color-physics.js',
+PARTS = ['schema.js', 'constants-presets.js', 'color.js', 'geometry.js', 'node-mass.js', 'color-physics.js',
          'projection-panel.js', 'hang-equilibrium.js', 'material-params.js', 'verify.js',
          'buildsheet-draw.js', 'dom-ui.js', 'start-export.js']
 src_dir = os.path.join(here, 'engine', 'src')
