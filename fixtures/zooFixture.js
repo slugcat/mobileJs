@@ -24,6 +24,8 @@ window.MOBILE = {
       { offset: 0, node: sh('dia1', 'diamond', 18, { orientation: 30 }) },
       { offset: 40, node: sh('leaf1', 'leaf', 20, { bend: 1.0, bendAxis: 90 }) }
     ] } },
+    { offset: 85, node: sh('leaf2', 'leaf', 20, { widest: 0.25, aspect: 1.6, orientation: -90, targetSlope: -15, bend: 1.0, bendAxis: 0 }) },
+    { offset: -100, node: sh('egg1', 'egg', 20, { widest: 0.3, aspect: 1.5, orientation: 90, targetSlope: -10, bend: 0.8, bendAxis: 0 }) },
     { offset: 45, node: { type: 'rod', id: 'R2', string: 50, children: [
       { offset: -30, node: sh('teardrop1', 'teardrop', 22, { orientation: 90, targetSlope: -15, bend: 1.0, bendAxis: 90 }) },
       { offset: 5, node: sh('tri1', 'triangle', 18) },

@@ -1,5 +1,49 @@
 /* ---------------- geometry / area ---------------- */
-function shapeDef(shape, size){
+// 'leaf' and 'egg' share one construction. Both have their two ends at (0,-s) and (0,+s). Shape options
+// `opts` (a node works; may be undefined):
+//   opts.aspect  tip-to-tip length / widest width, so the half-width is W = s / aspect. Default: W = 0.825 s.
+//   opts.widest  distance of the widest point from the y=+s tip, as a fraction of the tip-to-tip length
+//                (0.5 = middle, symmetric; below 0.5 the +y end is the broad one, like 'teardrop'). Clamped
+//                to 0.05..0.95.
+// Each side is ONE smooth curve from end to end (no joins, so no tight shoulder at the widest point). It starts
+// from a symmetric side, given by sideAt(t) -> [x, v] (t = 0..1 along the side, v = 0..1 the axial position from
+// the -y end, widest at v = 0.5), and passes v through the Moebius map u = r v / (1 + (r-1) v), r = (1-f)/f.
+// That map is smooth, fixes both ends, sends v = 0.5 (the widest point, tangent parallel to the axis) to u = 1-f,
+// and changes nothing at f = 0.5. It lengthens one side and squeezes the other, so the end nearer the widest
+// point is blunter than the far end (for the egg its radius of curvature is r^2 times larger).
+function shapeHalfWidth(s, opts){
+  return opts && opts.aspect > 0 ? s/opts.aspect : 0.825*s;
+}
+function widestWarped(s, opts, sideAt){
+  const w = opts && opts.widest;
+  const f = Math.max(0.05, Math.min(0.95, w === undefined ? 0.5 : w));
+  const r = (1-f)/f, N = 120;
+  const r4 = v => +v.toFixed(4);
+  const side = [];                                   // +x side, from the -y end to the +y end
+  for(let k=0;k<=N;k++){
+    const [x, v] = sideAt(k/N);
+    side.push([x, -s + 2*s*r*v/(1 + (r-1)*v)]);
+  }
+  const pts = side.concat(side.slice(1, -1).reverse().map(([x, y]) => [-x, y]));
+  return 'M ' + pts.map(([x, y]) => r4(x) + ' ' + r4(y)).join(' L ') + ' Z';
+}
+// 'leaf': pointed ends. Symmetric side = a cubic bezier, x(t) = 3a t(1-t) (a = 4W/3), widest at its middle.
+function leafPath(s, opts){
+  const W = shapeHalfWidth(s, opts), a = W*(1.1/0.825);
+  return widestWarped(s, opts, t => {
+    const m = 1-t;
+    const yv = s*(-m*m*m - 1.2*m*m*t + 1.2*m*t*t + t*t*t);   // y(t), from -s to +s
+    return [3*m*t*a, (yv + s)/(2*s)];
+  });
+}
+// 'egg': rounded ends (tangent across the axis at both). Symmetric side = half an ellipse, semi-axes W and s.
+function eggPath(s, opts){
+  const W = shapeHalfWidth(s, opts);
+  return widestWarped(s, opts, t => [W*Math.sin(Math.PI*t), (1 - Math.cos(Math.PI*t))/2]);
+}
+
+// `opts` (widest, aspect) only affects 'leaf' and 'egg' (see widestWarped); every other shape ignores it.
+function shapeDef(shape, size, opts){
   switch(shape){
     case 'disc':
       return {kind:'circle', r:size};
@@ -23,7 +67,9 @@ function shapeDef(shape, size){
                  C ${-size*0.22} ${size}, ${-size*0.52} ${size*0.88}, ${-size*0.62} ${size*0.5}
                  C ${-size*0.78} ${-size*0.05}, ${-size*0.25} ${-size*0.45}, 0 ${-size} Z`};
     case 'leaf':
-      return {kind:'path', d:`M 0 ${-size} C ${size*1.1} ${-size*0.4}, ${size*1.1} ${size*0.4}, 0 ${size} C ${-size*1.1} ${size*0.4}, ${-size*1.1} ${-size*0.4}, 0 ${-size} Z`};
+      return {kind:'path', d:leafPath(size, opts)};
+    case 'egg':
+      return {kind:'path', d:eggPath(size, opts)};
     case 'blob':
     default:
       return {kind:'path', d:`M ${0} ${-size} C ${size*1.15} ${-size*0.9}, ${size*1.05} ${size*0.3}, ${size*0.35} ${size*0.85}
@@ -86,10 +132,10 @@ function samplePathD(d, n){
 // Exact for disc/polygons; numerically sampled (shoelace on the actual outline) for the
 // bezier shapes, so it stays accurate if their path formulas ever change.
 const areaCache = new Map();
-function areaOfShape(shape, size){
-  const key = shape + '|' + size;
+function areaOfShape(shape, size, opts){
+  const key = shape + '|' + size + '|' + (opts && opts.widest) + '|' + (opts && opts.aspect);
   if(areaCache.has(key)) return areaCache.get(key);
-  const def = shapeDef(shape, size);
+  const def = shapeDef(shape, size, opts);
   let a;
   if(def.kind === 'circle') a = Math.PI * def.r * def.r;
   else if(def.kind === 'polygon') a = shoelace(def.points);
@@ -100,7 +146,7 @@ function areaOfShape(shape, size){
 
 // Legacy abstract weight: area x mass-per-unit-area. Still used for an explicit per-shape
 // `density`, and as a fallback when no material model is available.
-function weightFromShape(shape, size, density){
-  return areaOfShape(shape, size) * (density !== undefined ? density : DEFAULT_AREAL_DENSITY);
+function weightFromShape(shape, size, density, opts){
+  return areaOfShape(shape, size, opts) * (density !== undefined ? density : DEFAULT_AREAL_DENSITY);
 }
 

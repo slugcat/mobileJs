@@ -19,11 +19,19 @@
        pivot: <number|undefined> }   // local x of hang point; omit to auto-balance
 
    "shape" node:
-     { type:'shape', shape:'disc'|'blob'|'crescent'|'diamond'|'leaf'|'teardrop'|'triangle'|'rect',
+     { type:'shape', shape:'disc'|'blob'|'crescent'|'diamond'|'leaf'|'egg'|'teardrop'|'triangle'|'rect',
        size:<number>, color:'#hex', weight:<number|undefined>, // grams; omit to derive from area x thickness x density (shapeMat)
        density:<number optional>,    // mass per unit area (g/unit^2); overrides the material-derived mass when weight is omitted
        orientation:<degrees, static in-plane rotation, default 0>,
        tilt:<radians, static panel pitch (foreshortens vertically), default 0>,
+       widest:<0.05..0.95, 'leaf' and 'egg' only: where the widest point lies along the line between the two ends,
+             as a fraction of that length measured from the y=+size tip. default 0.5 = middle (symmetric);
+             0.25 = a quarter of the way in from the +y tip, so that end is the broad one and the -y end a long taper
+             (the way 'teardrop' is oriented). Each side is one smooth curve from end to end, with no corner at the
+             widest point. 'leaf' has pointed ends (the broad one more bluntly); 'egg' has rounded ends, and the end
+             nearer the widest point has the larger radius of curvature (r^2 times the far end's, r = (1-f)/f).>,
+       aspect:<number > 0, 'leaf' and 'egg' only: tip-to-tip length divided by widest width (how elongated it is);
+             bigger = slimmer. `size` stays the half-length, so only the width changes. default 1/0.825 = about 1.21.>,
        bend:<-1.5..1.5, real out-of-plane curvature: total turning angle (radians)
              at distance `size` from center, like a card pressed on two opposite
              edges (one-axis cylinder bend, not a saddle). + cups toward viewer,
@@ -42,7 +50,9 @@
        id:<optional name shown in the build sheet>,
    Spec option buildSheet:true shows a table of sizes, weights, hang points.
        bendAxis:<degrees, direction (in the shape's own plane) along which it
-             curves; 0 = curves left-right, 90 = curves top-bottom. default 0> }
+             curves; 0 = curves left-right, 90 = curves top-bottom. default 0.
+             On 'leaf' and 'teardrop', exactly 0 puts the crest (or trough) of the bend on the line between the
+             pointed ends (the y axis); any other angle turns that line about the shape's centre.> }
 
    A shape's children hang from a point on the shape itself:
      offset = horizontal distance from the shape's center

@@ -34,7 +34,7 @@ function clipPoly(pts, f){
 function drawShapeSelf(parentGroup, defs, node, worldX, worldY, depth){
   const fr = shapeFrame(node);
   node._frame = fr; // children's attach points use the same transform
-  if(!node._outline) node._outline = outlinePoints(node.shape, node.size);
+  if(!node._outline) node._outline = outlinePoints(node.shape, node.size, node);
   const outline = node._outline;
 
   const depthScale = 1 + Math.max(-0.18, Math.min(0.18, -depth*0.0009));

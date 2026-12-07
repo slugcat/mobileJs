@@ -5,8 +5,8 @@ function el(tag, attrs){
   for(const k in attrs) e.setAttribute(k, attrs[k]);
   return e;
 }
-function shapePath(shape, size){
-  const def = shapeDef(shape, size);
+function shapePath(shape, size, opts){
+  const def = shapeDef(shape, size, opts);
   if(def.kind === 'circle') return el('circle', {r:def.r});
   if(def.kind === 'polygon') return el('polygon', {points:def.points.map(p=>p.join(',')).join(' ')});
   return el('path', {d:def.d});
@@ -39,8 +39,8 @@ const LIGHT = (()=>{ const v=[-0.4,-0.6,0.7], m=Math.hypot(v[0],v[1],v[2]); retu
 const L_REST = 0.3 + 0.7*LIGHT[2]; // brightness of a flat panel facing the viewer = unshaded base color
 
 // Dense outline samples (shape frame) so bending curves edges smoothly.
-function outlinePoints(shape, size){
-  const def = shapeDef(shape, size);
+function outlinePoints(shape, size, opts){
+  const def = shapeDef(shape, size, opts);
   if(def.kind === 'circle'){
     const pts = [];
     for(let i=0;i<72;i++){ const a = i/72*Math.PI*2; pts.push([def.r*Math.cos(a), def.r*Math.sin(a)]); }

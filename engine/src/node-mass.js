@@ -72,7 +72,7 @@ function assignIds(root){
    node._m, so they cannot drift apart. */
 function shapeMass(node, cfg){
   const S = cfg.shapes, mm = cfg.mmPerUnit;
-  const areaMm2 = areaOfShape(node.shape, node.size) * mm * mm;
+  const areaMm2 = areaOfShape(node.shape, node.size, node) * mm * mm;
   const areaM2 = areaMm2 * 1e-6;
   const wood = areaM2 * (S.totalThicknessMm * 1e-3) * S.densityKgM3 * 1000;
   const glue = areaM2 * Math.max(0, S.layers - 1) * S.glueArealGPerM2;
@@ -93,9 +93,9 @@ function resolveWeights(node, cfg){
   if(!node) return;
   if(node.type === 'shape'){
     if(node.weight !== undefined){ node._m = node.weight; node._massSource = 'weight'; }
-    else if(node.density !== undefined){ node._m = weightFromShape(node.shape, node.size, node.density); node._massSource = 'density'; }
+    else if(node.density !== undefined){ node._m = weightFromShape(node.shape, node.size, node.density, node); node._massSource = 'density'; }
     else if(cfg){ node._m = shapeMass(node, cfg).total; node._massSource = 'material'; }
-    else { node._m = weightFromShape(node.shape, node.size); node._massSource = 'material'; }
+    else { node._m = weightFromShape(node.shape, node.size, undefined, node); node._massSource = 'material'; }
   } else {
     node._m = cfg ? rodMass(node, cfg) : 0.6;
   }

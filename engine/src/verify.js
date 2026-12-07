@@ -56,7 +56,7 @@ function verifyMobile(spec, shapeMat, rodMat, threadMat, options){
   function inspectNode(node, depthLevel, incomingStringUnits, parentLabel){
     const isShape = node.type === 'shape';
     const nodeId = node._id;
-    const outline = isShape ? (node._outline || (node._outline = outlinePoints(node.shape, node.size))) : null;
+    const outline = isShape ? (node._outline || (node._outline = outlinePoints(node.shape, node.size, node))) : null;
 
     // Inspect children first so we know their exact physical masses in grams
     const childResults = [];
@@ -548,7 +548,7 @@ function verifyMobile(spec, shapeMat, rodMat, threadMat, options){
     // Surface of a sheet in its own frame (X right, Y down, Z toward viewer, origin at the string end).
     // The bend is a cylinder (isometric), so flat-grid spacing `step` bounds the 3-D gap between samples.
     function surfacePoints(node, fr){
-      const ol = node._outline || (node._outline = outlinePoints(node.shape, node.size));
+      const ol = node._outline || (node._outline = outlinePoints(node.shape, node.size, node));
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for(const [x, y] of ol){ x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
       let step = BIN / 2;

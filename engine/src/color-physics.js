@@ -46,7 +46,7 @@ const SWAY_FREQ = 0.35;
 function massOf(node){
   let m;
   if(node._m !== undefined) m = node._m;
-  else if(node.type === 'shape') m = node.weight !== undefined ? node.weight : weightFromShape(node.shape, node.size, node.density);
+  else if(node.type === 'shape') m = node.weight !== undefined ? node.weight : weightFromShape(node.shape, node.size, node.density, node);
   else m = 0.6;
   for(const c of (node.children || [])) m += massOf(c.node);
   return m;

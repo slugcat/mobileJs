@@ -28,7 +28,7 @@ function childFlatPoint(node, c){
 // eq(h, ax) evaluates the equilibrium if the string meets the shape at flat point (ax, h).
 function hangModel(node){
   const fr = shapeFrame(node);
-  const outline = node._outline || (node._outline = outlinePoints(node.shape, node.size));
+  const outline = node._outline || (node._outline = outlinePoints(node.shape, node.size, node));
   // centre of mass of the (bent) sheet: average over a grid inside the outline
   let cx=0, cy=0, cz=0, n=0;
   const S = node.size, G = 48;
@@ -40,7 +40,7 @@ function hangModel(node){
   const com = n > 0 ? [cx/n, cy/n, cz/n] : [0, 0, 0];
   node._rawCoM = com;
   const selfM = node._m !== undefined ? node._m
-              : (node.weight !== undefined ? node.weight : weightFromShape(node.shape, node.size, node.density));
+              : (node.weight !== undefined ? node.weight : weightFromShape(node.shape, node.size, node.density, node));
   const masses = [{m:selfM, r:com}];
   for(const c of (node.children||[])){
     const q = childFlatPoint(node, c);
