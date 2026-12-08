@@ -44,7 +44,6 @@ const threadMat = {
   diameterMm: 0.25,
   safetyFactor: 4.0
 };
-
 (function(){
   const BEND_TOP = 1.0;
   const BEND_BOT = 1.25;
@@ -54,11 +53,8 @@ const threadMat = {
   const ASPECT0 = 1/0.825; // length/width of L0 (the default egg proportions)
   const ASPECT_STEP = 1.1; // each child's length/width is this much more than its parent's
 
+  const { green, blue } = MobileEngine;
   // dark green, each step lighter: parent < big child < small child (< its own children ...)
-  function green(step){
-    const base = [12,38,24], f = step*0.1;
-    return '#' + base.map(v=>Math.round(v+(255-v)*f).toString(16).padStart(2,'0')).join('');
-  }
   const FAT = 0.7, TIP = 0.55;   // child size as a fraction of its parent
   // level 0 = L0 (hangs level); each level down is tilted TILT deg more than its parent
   // and is 10% more elongated (aspect).
@@ -85,17 +81,17 @@ const threadMat = {
   const s0221 = s022*FAT, s0222 = s022*TIP;
 
   window.MOBILE = {
-    title: `egg shapes curved down, classic proportions widest at ${WIDEST} from broad end), curve axis along length, shades of green`,
+    title: `egg shapes curved down, classic proportions widest at ${WIDEST} from broad end), curve axis along length, shades of blue`,
     buildSheet: true,
     hideJoints: true,   // no dots where strings meet eggs
     mmPerUnit: 2.0,
-    root: egg('L0', 0, s0, green(0), 60, [
-      fat(s0, egg('L01', 1, s01, green(1), 110, [])),
-      tip(s0, egg('L02', 1, s02, green(2), 60, [
-        fat(s02, egg('L021', 2, s021, green(3), 100, [])),
-        tip(s02, egg('L022', 2, s022, green(4), 60, [
-          fat(s022, egg('L0221', 3, s0221, green(5), 60, [])),
-          tip(s022, egg('L0222', 3, s0222, green(6), 60, []))
+    root: egg('L0', 0, s0, blue(0, 5), 60, [
+      fat(s0, egg('L01', 1, s01, blue(1, 5), 110, [])),
+      tip(s0, egg('L02', 1, s02, blue(1, 5), 60, [
+        fat(s02, egg('L021', 2, s021, blue(2, 5), 100, [])),
+        tip(s02, egg('L022', 2, s022, blue(2, 5), 60, [
+          fat(s022, egg('L0221', 3, s0221, blue(3, 5), 60, [])),
+          tip(s022, egg('L0222', 3, s0222, blue(5, 5), 60, []))
         ]))
       ]))
     ])

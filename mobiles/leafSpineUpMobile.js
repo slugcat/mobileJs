@@ -49,7 +49,7 @@ const threadMat = {
   const BEND_BOT = 1.25;
   const BASE_TILT = 16; // tilt deg of top shape
   const TILT = 15; // BASE_TILT plus tilt deg per level
-  const WIDEST = 0.25; // widest point, as a fraction of the tip-to-tip length in from the broad (+y) tip
+  const WIDEST = 0.35; // widest point, as a fraction of the tip-to-tip length in from the broad (+y) tip
 
   const { green } = MobileEngine;
   const FAT = 0.7, TIP = 0.55;   // child size as a fraction of its parent
@@ -80,13 +80,13 @@ const threadMat = {
     buildSheet: true,
     hideJoints: true,   // no dots where strings meet leaves
     mmPerUnit: 2.0,
-    root: leaf('L0', 0, s0, green(0), 60, [
-      fat(s0, leaf('L01', 1, s01, green(1), 110, [])),
-      tip(s0, leaf('L02', 1, s02, green(2), 60, [
-        fat(s02, leaf('L021', 2, s021, green(3), 100, [])),
-        tip(s02, leaf('L022', 2, s022, green(4), 60, [
-          fat(s022, leaf('L0221', 3, s0221, green(5), 60, [])),
-          tip(s022, leaf('L0222', 3, s0222, green(6), 60, []))
+    root: leaf('L0', 0, s0, green(0, 6), 60, [
+      fat(s0, leaf('L01', 1, s01, green(1, 6), 110, [])),
+      tip(s0, leaf('L02', 1, s02, green(2, 6), 60, [
+        fat(s02, leaf('L021', 2, s021, green(3, 6), 100, [])),
+        tip(s02, leaf('L022', 2, s022, green(4, 6), 60, [
+          fat(s022, leaf('L0221', 3, s0221, green(5, 6), 60, [])),
+          tip(s022, leaf('L0222', 3, s0222, green(6, 6), 60, []))
         ]))
       ]))
     ])
